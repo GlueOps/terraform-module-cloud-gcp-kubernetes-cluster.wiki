@@ -7,17 +7,27 @@ The project walkthrough relies upon `CloudShell`, but can also be completed in t
 gcloud projects create <unique-project-id>
 gcloud config set project <unique-project-id>
 ```
+Learn about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/projects/create
+- https://cloud.google.com/sdk/gcloud/reference/config/set
 
+2. Set the billing account.
 ```bash
 gcloud alpha billing projects link <unique-project-id> --billing-account=$(gcloud alpha billing accounts list --format=json | jq '.[]."name"'  | tr -d '"' | awk -F'/' '{ print $2}')
 ```
+Learn about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/alpha/billing/projects/link
+- https://cloud.google.com/sdk/gcloud/reference/alpha/billing/accounts/list
 
 3. Enable the APIs required by the deployment: [`cloudresourcemanager.googleapis.com`, `compute.googleapis.com`].
 
 ```bash
 gcloud services enable cloudresourcemanager.googleapis.com compute.googleapis.com
 ```
-
+Learn about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/services/enable
+- https://cloud.google.com/compute/docs/reference/rest/v1#service:-compute.googleapis.com
+- https://cloud.google.com/resource-manager/reference/rest
 
 ### Service Account
 
@@ -28,6 +38,10 @@ gcloud iam service-accounts create <service-account-name> \
     --description="<service-account-description>" \
     --display-name="<service-account-display-name>"
 ```
+Learn about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create
+
+
 
 2. [Grant the service account the `Owner` role](https://console.cloud.google.com/iam-admin/iam).
 
@@ -36,6 +50,9 @@ gcloud projects add-iam-policy-binding <unique-project-id> \
     --member="serviceAccount:<service-account-name>@<unique-project-id>.iam.gserviceaccount.com" \
     --role="roles/owner"
 ```
+Learn more about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding
+- https://cloud.google.com/iam/docs/understanding-roles#basic
 
 3. [Download the json key file](https://console.cloud.google.com/iam-admin/serviceaccounts/details/101612329871957262389/keys) and save the file as `creds.json` in the root directoy of the new directory created for this deployment.
 
@@ -43,6 +60,8 @@ gcloud projects add-iam-policy-binding <unique-project-id> \
 gcloud iam service-accounts keys create creds.json \
     --iam-account=<service-account-name>@<unique-project-id>.iam.gserviceaccount.com
 ```
+Learn more about the commands:
+- https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create
 
 4. If using terraform (most likely yes), set environment variable while in the directory with the `creds.json`:
 
@@ -50,6 +69,8 @@ gcloud iam service-accounts keys create creds.json \
 
     export GOOGLE_CREDENTIALS=$(pwd)/creds.json
     ```
+Learn more about the commands:
+- https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
 
 ### Accessing your Kubernetes Cluster
 
@@ -58,7 +79,7 @@ gcloud auth activate-service-account --key-file=creds.json # the creds.json is t
 export USE_GKE_GCLOUD_AUTH_PLUGIN=True # 
 gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
 ```
-Learn more here:
+Learn more about the commands:
 - https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
 - https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
 - https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
