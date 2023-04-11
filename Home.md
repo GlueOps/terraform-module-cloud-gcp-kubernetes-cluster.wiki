@@ -1,6 +1,8 @@
-# Creating a GCP Project
+# Creating a GCP Project and Service Account
 
 The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI. [Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true).
+
+## GCP Project Creation
 
 1. Create a **new** GCP Project and set configure cloud shell to new project context.
 ```bash
@@ -30,7 +32,7 @@ _Learn about the commands:_
 - https://cloud.google.com/compute/docs/reference/rest/v1#service:-compute.googleapis.com
 - https://cloud.google.com/resource-manager/reference/rest
 
-# Service Account
+## Service Account Creation
 
 1. [Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts/create).
 
@@ -55,7 +57,7 @@ _Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding
 - https://cloud.google.com/iam/docs/understanding-roles#basic
 
-3. [Download the json key file](https://console.cloud.google.com/iam-admin/serviceaccounts/details/101612329871957262389/keys) and save the file as `creds.json` in the root directoy of the new directory created for this deployment.
+3. [Download the json key file](https://console.cloud.google.com/iam-admin/serviceaccounts/details/101612329871957262389/keys) and save the file as `creds.json` in the root directory of the new directory created for this deployment.
 
 ```bash
 gcloud iam service-accounts keys create creds.json \
