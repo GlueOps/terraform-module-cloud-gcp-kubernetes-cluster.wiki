@@ -44,3 +44,10 @@ gcloud projects add-iam-policy-binding <unique-project-id> \
 gcloud iam service-accounts keys create creds.json \
     --iam-account=<service-account-name>@<unique-project-id>.iam.gserviceaccount.com
 ```
+
+4. If using terraform (most likely yes), set environment variable while in the directory with the `creds.json`:
+
+    ```bash
+
+    export GOOGLE_CREDENTIALS=$(pwd)/creds.json
+    ```
