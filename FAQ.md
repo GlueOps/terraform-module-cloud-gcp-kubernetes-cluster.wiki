@@ -7,7 +7,7 @@ The project walkthrough relies upon `CloudShell`, but can also be completed in t
 gcloud projects create <unique-project-id>
 gcloud config set project <unique-project-id>
 ```
-Learn about the commands:
+_Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/projects/create
 - https://cloud.google.com/sdk/gcloud/reference/config/set
 
@@ -15,7 +15,7 @@ Learn about the commands:
 ```bash
 gcloud alpha billing projects link <unique-project-id> --billing-account=$(gcloud alpha billing accounts list --format=json | jq '.[]."name"'  | tr -d '"' | awk -F'/' '{ print $2}')
 ```
-Learn about the commands:
+_Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/alpha/billing/projects/link
 - https://cloud.google.com/sdk/gcloud/reference/alpha/billing/accounts/list
 
@@ -24,7 +24,7 @@ Learn about the commands:
 ```bash
 gcloud services enable cloudresourcemanager.googleapis.com compute.googleapis.com
 ```
-Learn about the commands:
+_Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/services/enable
 - https://cloud.google.com/compute/docs/reference/rest/v1#service:-compute.googleapis.com
 - https://cloud.google.com/resource-manager/reference/rest
@@ -38,7 +38,7 @@ gcloud iam service-accounts create <service-account-name> \
     --description="<service-account-description>" \
     --display-name="<service-account-display-name>"
 ```
-Learn about the commands:
+_Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create
 
 
@@ -50,7 +50,7 @@ gcloud projects add-iam-policy-binding <unique-project-id> \
     --member="serviceAccount:<service-account-name>@<unique-project-id>.iam.gserviceaccount.com" \
     --role="roles/owner"
 ```
-Learn more about the commands:
+_Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding
 - https://cloud.google.com/iam/docs/understanding-roles#basic
 
@@ -60,7 +60,7 @@ Learn more about the commands:
 gcloud iam service-accounts keys create creds.json \
     --iam-account=<service-account-name>@<unique-project-id>.iam.gserviceaccount.com
 ```
-Learn more about the commands:
+_Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create
 
 4. If using terraform (most likely yes), set environment variable while in the directory with the `creds.json`:
@@ -69,7 +69,7 @@ Learn more about the commands:
 
     export GOOGLE_CREDENTIALS=$(pwd)/creds.json
     ```
-Learn more about the commands:
+_Learn more about the commands:_
 - https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
 
 ### Accessing your Kubernetes Cluster
@@ -79,7 +79,7 @@ Using the creds.json file that you created earlier, run:
 ```bash
 gcloud auth activate-service-account --key-file=creds.json
 ```
-Learn more about the commands:
+_Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
 
 Create a kubeconfig with the following:
