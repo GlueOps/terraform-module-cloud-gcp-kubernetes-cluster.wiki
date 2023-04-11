@@ -1,4 +1,4 @@
-### Creating a GCP Project
+## Creating a GCP Project
 
 The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI. [Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true).
 
@@ -30,7 +30,7 @@ _Learn about the commands:_
 - https://cloud.google.com/compute/docs/reference/rest/v1#service:-compute.googleapis.com
 - https://cloud.google.com/resource-manager/reference/rest
 
-### Service Account
+## Service Account
 
 1. [Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts/create).
 
@@ -73,7 +73,7 @@ _Learn more about the commands:_
 _Learn more about the commands:_
 - https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
 
-### Accessing your Kubernetes Cluster
+## Accessing your Kubernetes Cluster
 
 Using the creds.json file that you created earlier, run:
 
@@ -93,7 +93,7 @@ _Learn more about the commands:_
 - https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
 - https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
 
-### Service Quotas
+## Service Quotas
 
 #### CPU Increase
 
