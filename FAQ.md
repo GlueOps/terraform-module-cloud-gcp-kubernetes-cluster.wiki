@@ -58,6 +58,10 @@ gcloud auth activate-service-account --key-file=creds.json # the creds.json is t
 export USE_GKE_GCLOUD_AUTH_PLUGIN=True # 
 gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
 ```
+Learn more here:
+- https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
+- https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+- https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
 
 ### Service Quotas
 
