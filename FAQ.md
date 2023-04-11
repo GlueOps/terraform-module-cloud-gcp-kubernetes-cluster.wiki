@@ -53,7 +53,7 @@ gcloud iam service-accounts keys create creds.json \
 
 ### Service Quotas
 
-- CPU Increase
+#### CPU Increase
 
 1. If you are in one of the dev accounts (ex. Rocks) you will likely need to request a quota increase before you get started. Currently e2-medium does not have sufficient resource to run the base stack. We recommend `c2-standard-4`. It's a little upsized but if you are using `spot` instances the cost will be negligble.
 
