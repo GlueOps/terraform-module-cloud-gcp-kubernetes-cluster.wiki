@@ -74,15 +74,23 @@ Learn more about the commands:
 
 ### Accessing your Kubernetes Cluster
 
+Using the creds.json file that you created earlier, run:
+
 ```bash
-gcloud auth activate-service-account --key-file=creds.json # the creds.json is the the file you created earlier for the service account
-export USE_GKE_GCLOUD_AUTH_PLUGIN=True # 
-gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
+gcloud auth activate-service-account --key-file=creds.json
 ```
 Learn more about the commands:
 - https://cloud.google.com/sdk/gcloud/reference/auth/activate-service-account
-- https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
-- https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
+
+Create a kubeconfig with the following:
+
+```bash
+export USE_GKE_GCLOUD_AUTH_PLUGIN=True 
+gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
+```
+_Learn more about the commands:_
+_- https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke_
+_- https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials_
 
 ### Service Quotas
 
