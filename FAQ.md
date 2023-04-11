@@ -1,5 +1,3 @@
-## FAQ 
-
 ### Creating a GCP Project
 
 The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI.
