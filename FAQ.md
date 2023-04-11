@@ -1,6 +1,6 @@
 ### Creating a GCP Project
 
-The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI.
+The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI. [Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true).
 
 1. Create a **new** GCP Project and set configure cloud shell to new project context.
 ```bash
@@ -10,6 +10,7 @@ gcloud config set project <unique-project-id>
 _Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/projects/create
 - https://cloud.google.com/sdk/gcloud/reference/config/set
+- https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#projects
 
 2. Set the billing account.
 ```bash
