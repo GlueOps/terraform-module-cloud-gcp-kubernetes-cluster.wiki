@@ -89,8 +89,8 @@ export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
 ```
 _Learn more about the commands:_
-_- https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke_
-_- https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials_
+- https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+- https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
 
 ### Service Quotas
 
