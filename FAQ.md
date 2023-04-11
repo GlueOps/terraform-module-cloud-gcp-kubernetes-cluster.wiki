@@ -51,6 +51,14 @@ gcloud iam service-accounts keys create creds.json \
     export GOOGLE_CREDENTIALS=$(pwd)/creds.json
     ```
 
+### Accessing your Kubernetes Cluster
+
+```bash
+gcloud auth activate-service-account --key-file=creds.json # the creds.json is the the file you created earlier for the service account
+export USE_GKE_GCLOUD_AUTH_PLUGIN=True # 
+gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
+```
+
 ### Service Quotas
 
 #### CPU Increase
