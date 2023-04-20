@@ -88,7 +88,6 @@ _Learn more about the commands:_
 Create a kubeconfig with the following:
 
 ```bash
-export USE_GKE_GCLOUD_AUTH_PLUGIN=True 
 gcloud container clusters get-credentials gke --region us-central1-a --project <PROJECT_ID> # Remove the `-a` if you set zonal to `false`
 ```
 _Learn more about the commands:_
