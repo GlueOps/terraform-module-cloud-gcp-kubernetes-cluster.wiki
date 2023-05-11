@@ -4,7 +4,7 @@
 
 _For the following steps, use a cloudshell in the GCP organization where the cluster will be deployed <br />[Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true)_
 
-0. *Protip* within your cloudshell, set the following variables to enable easier copypasta of the below commands
+0. **Protip** within your cloudshell, set the following variables to enable easier copypasta of the below commands.  The created service account will _only_ be used to deploy a kubernetes cluster.
 ```sh
 p=<unique-project-id>
 s=<service-account-name>
@@ -12,8 +12,8 @@ s=<service-account-name>
 
 1. Create a **new** GCP Project and set configure cloud shell to new project context.
 ```bash
-gcloud projects create <unique-project-id>
-gcloud config set project <unique-project-id>
+gcloud projects create $p
+gcloud config set project $p
 ```
 _Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/projects/create
@@ -22,7 +22,7 @@ _Learn about the commands:_
 
 2. Set the billing account.
 ```bash
-gcloud alpha billing projects link <unique-project-id> --billing-account=$(gcloud alpha billing accounts list --format=json | jq '.[]."name"'  | tr -d '"' | awk -F'/' '{ print $2}')
+gcloud alpha billing projects link $p --billing-account=$(gcloud alpha billing accounts list --format=json | jq '.[]."name"'  | tr -d '"' | awk -F'/' '{ print $2}')
 ```
 _Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/alpha/billing/projects/link
@@ -43,9 +43,9 @@ _Learn about the commands:_
 1. [Create a service account](https://console.cloud.google.com/iam-admin/serviceaccounts/create).
 
 ```bash
-gcloud iam service-accounts create <service-account-name> \
-    --description="<service-account-description>" \
-    --display-name="<service-account-display-name>"
+gcloud iam service-accounts create $s \
+    --description="$s" \
+    --display-name="$s"
 ```
 _Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create
@@ -56,7 +56,7 @@ _Learn about the commands:_
 
 ```bash
 gcloud projects add-iam-policy-binding <unique-project-id> \
-    --member="serviceAccount:<service-account-name>@<unique-project-id>.iam.gserviceaccount.com" \
+    --member="serviceAccount:$s@$p.iam.gserviceaccount.com" \
     --role="roles/owner"
 ```
 _Learn more about the commands:_
@@ -67,7 +67,7 @@ _Learn more about the commands:_
 
 ```bash
 gcloud iam service-accounts keys create creds.json \
-    --iam-account=<service-account-name>@<unique-project-id>.iam.gserviceaccount.com
+    --iam-account=$s@$p.iam.gserviceaccount.com
 ```
 _Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create
