@@ -50,8 +50,6 @@ gcloud iam service-accounts create $s \
 _Learn about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create
 
-
-
 2. [Grant the service account the `Owner` role](https://console.cloud.google.com/iam-admin/iam).
 
 ```bash
@@ -72,15 +70,6 @@ gcloud iam service-accounts keys create creds.json \
 _Learn more about the commands:_
 - https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create
 
-4. If using terraform (most likely yes), set environment variable while in the directory with the `creds.json`:
-
-    ```bash
-
-    export GOOGLE_CREDENTIALS=$(pwd)/creds.json
-    ```
-_Learn more about the commands:_
-- https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
-
 # Service Quotas
 
 #### CPU Increase
@@ -91,11 +80,24 @@ _Learn more about the commands:_
 https://console.cloud.google.com/iam-admin/quotas (Make sure you select the correct project) and [here is a video to walk you through the quota increase process](https://user-images.githubusercontent.com/6570292/231063693-72b79fbe-9217-470b-8851-cc05ed2ca0d9.mp4)
 
 
-# Deploy and Access your Kubernetes Cluster
 
-After these steps have been completed, the Kubernetes cluster can be deployed via Terraform.
+## Deploy and Access the Kubernetes Cluster
 
-Once the cluster is deployed, use the `creds.json` file that was created earlier and run:
+Now that the GCP project and Service Account have been created within CloudShell, copy the `creds.json` file into the Tenant Repository provisioned as a prequisite in the [Admiral](https://github.com/GlueOps/admiral) setup.
+
+1. If using terraform (most likely yes), set environment variable while in the directory with the `creds.json`:
+
+    ```bash
+
+    export GOOGLE_CREDENTIALS=$(pwd)/creds.json
+    ```
+_Learn more about the commands:_
+- https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
+
+
+2. Deploy the Kubernetes cluster via Terraform.
+
+3. Once the cluster is deployed, use the `creds.json` file that was created earlier and run:
 
 ```bash
 gcloud auth activate-service-account --key-file=creds.json
