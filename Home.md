@@ -1,8 +1,8 @@
 # Creating a GCP Project and Service Account
 
-The project walkthrough relies upon `CloudShell`, but can also be completed in the console UI. [Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true).
-
 ## GCP Project Creation
+
+_For the following steps, use a cloudshell in the GCP organization where the cluster will be deployed [Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true)_
 
 1. Create a **new** GCP Project and set configure cloud shell to new project context.
 ```bash
