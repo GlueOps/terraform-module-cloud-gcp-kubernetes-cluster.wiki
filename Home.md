@@ -75,9 +75,21 @@ _Learn more about the commands:_
 _Learn more about the commands:_
 - https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/guides/provider_reference#credentials
 
-# Accessing your Kubernetes Cluster
+# Service Quotas
 
-Using the creds.json file that you created earlier, run:
+#### CPU Increase
+
+1. If you are in one of the dev accounts (ex. Rocks) you will likely need to request a quota increase before you get started. Currently e2-medium does not have sufficient resource to run the base stack. We recommend `c2-standard-4`. It's a little upsized but if you are using `spot` instances the cost will be negligble.
+
+2. We recommend increasing the quota to at least 24 so you can provision 3 instances with 12 units and if you wanted to upgrade or do other things you would need double the capacity to provision the second node pool. You can do the increase here:
+https://console.cloud.google.com/iam-admin/quotas (Make sure you select the correct project) and [here is a video to walk you through the quota increase process](https://user-images.githubusercontent.com/6570292/231063693-72b79fbe-9217-470b-8851-cc05ed2ca0d9.mp4)
+
+
+# Deploy and Access your Kubernetes Cluster
+
+After these steps have been completed, the Kubernetes cluster can be deployed via Terraform.
+
+Once the cluster is deployed, use the `creds.json` file that was created earlier and run:
 
 ```bash
 gcloud auth activate-service-account --key-file=creds.json
@@ -94,12 +106,5 @@ _Learn more about the commands:_
 - https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
 - https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials
 
-# Service Quotas
 
-#### CPU Increase
-
-1. If you are in one of the dev accounts (ex. Rocks) you will likely need to request a quota increase before you get started. Currently e2-medium does not have sufficient resource to run the base stack. We recommend `c2-standard-4`. It's a little upsized but if you are using `spot` instances the cost will be negligble.
-
-2. We recommend increasing the quota to at least 24 so you can provision 3 instances with 12 units and if you wanted to upgrade or do other things you would need double the capacity to provision the second node pool. You can do the increase here:
-https://console.cloud.google.com/iam-admin/quotas (Make sure you select the correct project) and [here is a video to walk you through the quota increase process](https://user-images.githubusercontent.com/6570292/231063693-72b79fbe-9217-470b-8851-cc05ed2ca0d9.mp4)
 
