@@ -55,7 +55,7 @@ _Learn about the commands:_
 2. [Grant the service account the `Owner` role](https://console.cloud.google.com/iam-admin/iam).
 
 ```bash
-gcloud projects add-iam-policy-binding <unique-project-id> \
+gcloud projects add-iam-policy-binding $p \
     --member="serviceAccount:$s@$p.iam.gserviceaccount.com" \
     --role="roles/owner"
 ```
