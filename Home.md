@@ -4,6 +4,12 @@
 
 _For the following steps, use a cloudshell in the GCP organization where the cluster will be deployed <br />[Click here to launch a CloudShell](https://console.cloud.google.com/home/dashboard?cloudshell=true)_
 
+0. *Protip* within your cloudshell, set the following variables to enable easier copypasta of the below commands
+```sh
+p=<unique-project-id>
+s=<service-account-name>
+```
+
 1. Create a **new** GCP Project and set configure cloud shell to new project context.
 ```bash
 gcloud projects create <unique-project-id>
